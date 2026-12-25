@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Merry Christmas — From Bishwatanu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #f5cc6b;
+    --gold-dim: rgba(245, 204, 107, 0.35);
+    --card-bg: rgba(14, 29, 24, 0.78);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 25% 20%, #14362b 0%, #091713 55%, #1d0910 100%);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #fbf6eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    padding: 1rem;
+    position: relative;
+  }
+  #snowCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  .aurora {
+    position: fixed; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(245, 204, 107, 0.14), transparent 70%);
+    top: 50%; left: 55%; transform: translate(-50%, -50%);
+    pointer-events: none; z-index: 0;
+  }
+  .stage {
+    position: relative; z-index: 2; display: flex; align-items: center; gap: 2.2rem;
+    max-width: 960px; width: 100%; padding: 2rem;
+    background: var(--card-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid var(--gold-dim); border-radius: 32px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(245, 204, 107, 0.08);
+  }
+  .tree-wrap {
+    flex: 0 0 290px; display: flex; justify-content: center; align-items: flex-end;
+    position: relative; filter: drop-shadow(0 18px 25px rgba(0, 0, 0, 0.6));
+  }
+  .star-glow { animation: pulseStar 2.4s ease-in-out infinite alternate; transform-origin: 150px 36px; }
+  .twinkle-1 { animation: blink 1.5s infinite alternate; }
+  .twinkle-2 { animation: blink 2.0s infinite alternate 0.5s; }
+  .twinkle-3 { animation: blink 1.7s infinite alternate 1s; }
+  @keyframes pulseStar {
+    from { transform: scale(0.95); filter: drop-shadow(0 0 6px #ffd700); }
+    to { transform: scale(1.08); filter: drop-shadow(0 0 18px #fff099); }
+  }
+  @keyframes blink { from { opacity: 0.3; } to { opacity: 1; } }
+
+  /* Animated Gift Box */
+  .gift-box {
+    position: absolute; bottom: 16px; right: 12px; width: 86px; height: 96px;
+    cursor: pointer; transition: transform 0.25s ease;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
+  }
+  .gift-box:hover { transform: scale(1.06) rotate(-2deg); }
+  .gift-lid {
+    transform-origin: 20px 44px;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .gift-box.open .gift-lid {
+    transform: translate(-10px, -28px) rotate(-32deg);
+  }
+  .gift-glow {
+    opacity: 0; transition: opacity 0.45s ease;
+  }
+  .gift-box.open .gift-glow { opacity: 1; }
+  .gift-hint {
+    position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
+    font-size: 0.65rem; letter-spacing: 0.8px; color: var(--gold); white-space: nowrap;
+    opacity: 0.8; pointer-events: none;
+  }
+
+  .card-body { flex: 1; }
+  .badge {
+    display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold-dim);
+    padding: 6px 14px; border-radius: 999px; background: rgba(245, 204, 107, 0.08); margin-bottom: 1rem;
+  }
+  h1 {
+    font-family: 'Cinzel Decorative', serif; font-size: 2.3rem; line-height: 1.15;
+    background: linear-gradient(135deg, #fff5d6 0%, #f5cc6b 50%, #d49637 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.6rem;
+  }
+  .recognized-tag { font-size: 1.25rem; font-weight: 700; color: #8cf2b8; margin-bottom: 0.25rem; }
+  .sub-name { font-size: 0.85rem; letter-spacing: 1.5px; color: var(--gold); opacity: 0.85; margin-bottom: 1.2rem; }
+  .blessing {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-style: italic;
+    line-height: 1.6; color: #f7f1e3; border-left: 3px solid var(--gold);
+    padding-left: 1.1rem; margin: 1.2rem 0 1.6rem;
+  }
+  .signature { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700; color: var(--gold); }
+  .action-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.3rem; }
+  .btn-replay {
+    background: transparent; border: 1px solid var(--gold-dim);
+    color: var(--gold); padding: 8px 18px; border-radius: 999px; font-size: 0.82rem;
+    cursor: pointer; transition: all 0.25s ease;
+  }
+  .btn-replay:hover { background: var(--gold); color: #0d1d18; font-weight: 700; }
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(4, 11, 9, 0.84); backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: center; z-index: 10; transition: opacity 0.35s ease;
+  }
+  .modal-overlay.hidden { opacity: 0; pointer-events: none; }
+  .modal-box {
+    width: 90%; max-width: 430px; background: linear-gradient(160deg, #132a23 0%, #1c1015 100%);
+    border: 1.5px solid var(--gold); border-radius: 24px; padding: 2rem; text-align: center;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75); animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes popIn { from { transform: scale(0.86); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-step { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+  .modal-question { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; font-weight: 700; margin-bottom: 1.4rem; color: #fff; }
+  .name-input {
+    width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--gold-dim);
+    background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 1rem; text-align: center;
+    letter-spacing: 1px; margin-bottom: 1.2rem; outline: none;
+  }
+  .name-input:focus { border-color: var(--gold); box-shadow: 0 0 12px rgba(245, 204, 107, 0.3); }
+  .btn-group { display: flex; gap: 1rem; justify-content: center; }
+  .btn { flex: 1; padding: 12px 20px; border-radius: 12px; border: none; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: transform 0.15s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-yes { background: linear-gradient(135deg, #f5cc6b, #d89b32); color: #13221c; box-shadow: 0 8px 20px rgba(245, 204, 107, 0.3); }
+  .btn-no { background: rgba(255, 255, 255, 0.1); color: #f7f1e3; border: 1px solid rgba(255, 255, 255, 0.2); }
+  .error-msg { color: #ff8585; font-size: 0.85rem; margin-bottom: 0.9rem; min-height: 1.1rem; }
+  @media (max-width: 760px) {
+    .stage { flex-direction: column; text-align: center; padding: 1.5rem; gap: 1.6rem; }
+    .tree-wrap { flex: none; width: 240px; }
+    .gift-box { right: -4px; bottom: 8px; width: 72px; height: 80px; }
+    .blessing { border-left: none; padding-left: 0; font-size: 1.25rem; }
+    .action-row { justify-content: center; }
+    h1 { font-size: 1.85rem; }
+  }
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+<canvas id="snowCanvas"></canvas>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-step" id="stepLabel">IN RELATION TO BISHWATANU • 1 / 6</div>
+    <div class="modal-question" id="questionText">Are you Mother?</div>
+    <div id="yesNoControls" class="btn-group">
+      <button class="btn btn-yes" onclick="handleYes()">YES</button>
+      <button class="btn btn-no" onclick="handleNo()">NO</button>
+    </div>
+    <div id="nameControls" style="display: none;">
+      <input type="text" id="nameInput" class="name-input" placeholder="ENTER YOUR FULL NAME" autocomplete="off" />
+      <div class="error-msg" id="errorMsg"></div>
+      <div class="btn-group">
+        <button class="btn btn-yes" onclick="verifyName()">Unlock Card</button>
+        <button class="btn btn-no" onclick="cancelName()">Back</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="tree-wrap">
+    <svg viewBox="0 0 300 410" width="270" height="370" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pine1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#28965a"/><stop offset="100%" stop-color="#0f472a"/></linearGradient>
+        <linearGradient id="pine2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22824d"/><stop offset="100%" stop-color="#0b3821"/></linearGradient>
+        <linearGradient id="pine3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1b6e40"/><stop offset="100%" stop-color="#082b19"/></linearGradient>
+        <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4a2816"/><stop offset="50%" stop-color="#754226"/><stop offset="100%" stop-color="#3b1f10"/></linearGradient>
+        <radialGradient id="goldOrn" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#fff4b8"/><stop offset="50%" stop-color="#f5c242"/><stop offset="100%" stop-color="#9e6d08"/></radialGradient>
+        <radialGradient id="redOrn" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#ff9e9e"/><stop offset="50%" stop-color="#d92626"/><stop offset="100%" stop-color="#6e0909"/></radialGradient>
+        <radialGradient id="blueOrn" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#b8ebff"/><stop offset="50%" stop-color="#2692d9"/><stop offset="100%" stop-color="#093f6e"/></radialGradient>
+      </defs>
+      <ellipse cx="150" cy="382" rx="115" ry="18" fill="rgba(255,255,255,0.16)" />
+      <rect x="132" y="325" width="36" height="55" rx="6" fill="url(#trunkGrad)" />
+      <path d="M150 185 L42 332 Q150 350 258 332 Z" fill="url(#pine3)" />
+      <path d="M150 115 L60 255 Q150 272 240 255 Z" fill="url(#pine2)" />
+      <path d="M150 48 L82 175 Q150 190 218 175 Z" fill="url(#pine1)" />
+      <path d="M105 130 Q150 155 195 130" fill="none" stroke="#f5cc6b" stroke-width="3.5" stroke-linecap="round" opacity="0.85" />
+      <path d="M80 210 Q150 242 220 210" fill="none" stroke="#f5cc6b" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+      <path d="M60 292 Q150 328 240 292" fill="none" stroke="#f5cc6b" stroke-width="4.5" stroke-linecap="round" opacity="0.85" />
+      <circle cx="128" cy="115" r="8" fill="url(#redOrn)" />
+      <circle cx="174" cy="125" r="7.5" fill="url(#goldOrn)" />
+      <circle cx="150" cy="158" r="8.5" fill="url(#blueOrn)" />
+      <circle cx="105" cy="195" r="9" fill="url(#goldOrn)" />
+      <circle cx="195" cy="202" r="9" fill="url(#redOrn)" />
+      <circle cx="145" cy="235" r="8.5" fill="url(#redOrn)" />
+      <circle cx="85" cy="285" r="10" fill="url(#blueOrn)" />
+      <circle cx="132" cy="305" r="9.5" fill="url(#goldOrn)" />
+      <circle cx="182" cy="298" r="10" fill="url(#redOrn)" />
+      <circle cx="220" cy="288" r="9" fill="url(#goldOrn)" />
+      <circle cx="115" cy="142" r="3.5" fill="#fff3b0" class="twinkle-1" />
+      <circle cx="170" cy="182" r="3.5" fill="#fff3b0" class="twinkle-2" />
+      <circle cx="160" cy="268" r="4" fill="#fff3b0" class="twinkle-3" />
+      <polygon class="star-glow" points="150,14 156,28 171,29 160,39 163,54 150,46 137,54 140,39 129,29 144,28" fill="#ffd700" />
+    </svg>
+
+    <!-- Animated Gift Box -->
+    <div class="gift-box" id="giftBox" onclick="toggleGift()" title="Click to open gift">
+      <svg viewBox="0 0 100 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="boxGlow" cx="50%" cy="60%" r="50%">
+            <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.95" />
+            <stop offset="100%" stop-color="#f5cc6b" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <!-- Inner glow when opened -->
+        <ellipse class="gift-glow" cx="50" cy="46" rx="34" ry="20" fill="url(#boxGlow)" />
+        <!-- Box Base -->
+        <rect x="20" y="48" width="60" height="48" rx="5" fill="#b81d24" stroke="#7a0e13" stroke-width="1.5" />
+        <rect x="44" y="48" width="12" height="48" fill="#f5cc6b" />
+        <!-- Animated Lid -->
+        <g class="gift-lid">
+          <rect x="16" y="34" width="68" height="16" rx="4" fill="#d9262f" stroke="#7a0e13" stroke-width="1.5" />
+          <rect x="44" y="34" width="12" height="16" fill="#ffd97a" />
+          <!-- Ribbon Bow -->
+          <path d="M50 34 C34 16, 20 26, 36 34 Z" fill="#f5cc6b" />
+          <path d="M50 34 C66 16, 80 26, 64 34 Z" fill="#f5cc6b" />
+          <circle cx="50" cy="34" r="5" fill="#ffe899" />
+        </g>
+      </svg>
+      <div class="gift-hint">Tap gift!</div>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="badge">25th December 2026</div>
+    <h1>Merry Christmas!</h1>
+    <div class="recognized-tag" id="recognizedTitle">You are recognised as - Family</div>
+    <div class="sub-name" id="recognizedName">IN RELATION TO BISHWATANU</div>
+    <p class="blessing">
+      “I wish you Merry Christmas on this very auspicious day of 25'th December 2026. Bless me so that my future gets enlightened and hope the day comes round again.”
+    </p>
+    <div class="signature">— With warm regards &amp; love, Bishwatanu</div>
+    <div class="action-row">
+      <button class="btn-replay" onclick="resetFlow()">↻ Check Another Family Member</button>
+      <button class="btn-replay" id="soundToggle" onclick="toggleSound()">🔔 Sound: ON</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const familyData = [
+  { question: "Are you Mother?", name: "BABLI SAHA", title: "Maa" },
+  { question: "Are you Father?", name: "BIJOY SAHA", title: "Baba" },
+  { question: "Are you Grand-Mother?", name: "BELA RANI SAHA", title: "Didu" },
+  { question: "Are you Grand-Father?", name: "MANORANJAN SAHA", title: "Dadu" },
+  { question: "Are you Aunt?", name: "SAMPA KHAJANCHI", title: "Mani" },
+  { question: "Are you Uncle?", name: "PORANJOY KHAJANCHI", title: "Manu" }
+];
+let currentIndex = 0;
+let soundEnabled = true;
+let audioCtx = null;
+
+function getAudioContext() {
+  if (!audioCtx) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) audioCtx = new AudioContextClass();
+  }
+  if (audioCtx && audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+  return audioCtx;
+}
+
+function playTone(freq, startOffset, duration, volume = 0.08, type = "sine") {
+  if (!soundEnabled) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, ctx.currentTime + startOffset);
+  gain.gain.setValueAtTime(0.0001, ctx.currentTime + startOffset);
+  gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + startOffset + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + startOffset + duration);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(ctx.currentTime + startOffset);
+  osc.stop(ctx.currentTime + startOffset + duration);
+}
+
+function playClickChime() {
+  playTone(784, 0, 0.18, 0.04, "triangle");
+}
+
+function playHolidayMelody() {
+  // Subtle bell-like ascending chime
+  const notes = [523.25, 659.25, 783.99, 1046.5];
+  notes.forEach((n, i) => playTone(n, i * 0.11, 0.55, 0.06, "sine"));
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById("soundToggle").textContent = soundEnabled ? "🔔 Sound: ON" : "🔕 Sound: OFF";
+  if (soundEnabled) playClickChime();
+}
+
+function toggleGift(forceOpen = false) {
+  const gift = document.getElementById("giftBox");
+  const isOpen = forceOpen ? true : !gift.classList.contains("open");
+  gift.classList.toggle("open", isOpen);
+  if (isOpen) {
+    playHolidayMelody();
+    spawnBurst();
+  } else {
+    playClickChime();
+  }
+}
+
+function updateModal() {
+  document.getElementById("stepLabel").textContent = `IN RELATION TO BISHWATANU • ${currentIndex + 1} / ${familyData.length}`;
+  document.getElementById("questionText").textContent = familyData[currentIndex].question;
+  document.getElementById("yesNoControls").style.display = "flex";
+  document.getElementById("nameControls").style.display = "none";
+  document.getElementById("errorMsg").textContent = "";
+  document.getElementById("nameInput").value = "";
+}
+
+function handleYes() {
+  playClickChime();
+  document.getElementById("yesNoControls").style.display = "none";
+  document.getElementById("nameControls").style.display = "block";
+  document.getElementById("questionText").textContent = "Please Enter Your Name";
+  document.getElementById("nameInput").focus();
+}
+
+function handleNo() {
+  playClickChime();
+  currentIndex++;
+  if (currentIndex < familyData.length) {
+    updateModal();
+  } else {
+    document.getElementById("recognizedTitle").textContent = "You are recognised as - Dear Guest";
+    document.getElementById("recognizedName").textContent = "BLESSINGS FROM BISHWATANU";
+    document.getElementById("modalOverlay").classList.add("hidden");
+    toggleGift(true);
+  }
+}
+
+function cancelName() {
+  playClickChime();
+  updateModal();
+}
+
+function verifyName() {
+  const entered = document.getElementById("nameInput").value.trim().toUpperCase();
+  const expected = familyData[currentIndex].name;
+  if (entered === expected) {
+    document.getElementById("recognizedTitle").textContent = `You are recognised as - ${familyData[currentIndex].title}`;
+    document.getElementById("recognizedName").textContent = expected;
+    document.getElementById("modalOverlay").classList.add("hidden");
+    toggleGift(true);
+  } else {
+    playTone(220, 0, 0.2, 0.05, "triangle");
+    document.getElementById("errorMsg").textContent = "Name does not match our family record. Please try again!";
+  }
+}
+
+function resetFlow() {
+  playClickChime();
+  currentIndex = 0;
+  document.getElementById("giftBox").classList.remove("open");
+  updateModal();
+  document.getElementById("modalOverlay").classList.remove("hidden");
+}
+
+document.getElementById("nameInput").addEventListener("keypress", function (e) {
+  if (e.key === "Enter") verifyName();
+});
+
+// Snow + Gift Sparkle Burst
+const canvas = document.getElementById("snowCanvas");
+const ctx = canvas.getContext("2d");
+let particles = [];
+let sparkles = [];
+
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+for (let i = 0; i < 110; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 3.2 + 1,
+    speedY: Math.random() * 1.3 + 0.5,
+    drift: Math.random() * 2 * Math.PI,
+    isGold: Math.random() < 0.22
+  });
+}
+
+function spawnBurst() {
+  const rect = document.getElementById("giftBox").getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const colors = ["#f5cc6b", "#8cf2b8", "#ff8585", "#ffffff"];
+  for (let i = 0; i < 36; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 4.5 + 1.5;
+    sparkles.push({
+      x: cx, y: cy,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 2.5,
+      r: Math.random() * 3.5 + 2,
+      life: 1,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+}
+
+function animateSnow() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let p of particles) {
+    p.y += p.speedY;
+    p.drift += 0.02;
+    p.x += Math.sin(p.drift) * 0.6;
+    if (p.y > canvas.height) { p.y = -10; p.x = Math.random() * canvas.width; }
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.isGold ? "rgba(245, 204, 107, 0.7)" : "rgba(255, 255, 255, 0.75)";
+    ctx.fill();
+  }
+  for (let i = sparkles.length - 1; i >= 0; i--) {
+    const s = sparkles[i];
+    s.x += s.vx;
+    s.y += s.vy;
+    s.vy += 0.09; // gentle gravity
+    s.life -= 0.018;
+    if (s.life <= 0) {
+      sparkles.splice(i, 1);
+      continue;
+    }
+    ctx.globalAlpha = s.life;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = s.color;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  requestAnimationFrame(animateSnow);
+}
+animateSnow();
+</script>
+</body>
+</html>
